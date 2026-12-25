@@ -1,37 +1,267 @@
 # 🏏 Krikbuzz – Real-Time Cricket Hub
 
-A real-time, interactive cricket match centre built with React and FastAPI. Krikbuzz provides live match scores, ball-by-ball commentary, AI-powered predictions, user authentication, and a leaderboard.
+### Real-Time Cricket Match Centre with Live Scores, Predictions and Leaderboard
 
-## 🌐 Project Links
+Krikbuzz is a real-time cricket web application developed using React.js and FastAPI. It provides an interactive cricket experience with live match updates, ball-by-ball commentary, user authentication, match management, over predictions and a dynamic leaderboard.
 
-| Resource | Link |
+The application uses WebSockets for real-time communication between the backend and frontend.
+
+---
+
+# 🌐 1. Project Links
+
+## GitHub Repository
+
+- [Krikbuzz GitHub Repository](https://github.com/bommepallipadmalatha/Krikbuzz-Realtime-Cricket-Hub)
+
+## Local Application Links
+
+> These links work when the corresponding local servers are running.
+
+| Website / Resource | URL | Description |
+|---|---|---|
+| Krikbuzz Frontend | http://localhost:5173/ | Main cricket application |
+| Backend API | http://127.0.0.1:8000/ | FastAPI backend |
+| Swagger Documentation | http://127.0.0.1:8000/docs | Interactive API documentation |
+| ReDoc Documentation | http://127.0.0.1:8000/redoc | Detailed API reference |
+| Health Check | http://127.0.0.1:8000/api/health | Backend health status |
+
+## WebSocket Connection
+
+```text
+ws://127.0.0.1:8000/ws?matchId=demo2&since=0
+```
+
+Description: Establishes a real-time connection for receiving cricket match updates and ball-by-ball information.
+
+---
+
+# 🏠 2. Application Pages and Features
+
+## 2.1 Live Cricket Dashboard
+
+**Purpose:** Main dashboard for following live cricket matches.
+
+Features:
+- Displays live match information.
+- Shows current runs and wickets.
+- Displays overs and run rate.
+- Provides live match status.
+- Receives automatic score updates.
+- Shows the latest match commentary.
+
+## 2.2 Live Match Centre
+
+**Purpose:** Provides detailed information about an ongoing match.
+
+Features:
+- Live scoreboard.
+- Current innings information.
+- Runs, wickets and overs.
+- Run rate.
+- Ball-by-ball updates.
+- Live commentary.
+- Real-time WebSocket connection status.
+
+## 2.3 Ball-by-Ball Commentary
+
+**Purpose:** Displays each delivery as it happens.
+
+Features:
+- Runs scored on each delivery.
+- Boundaries and sixes.
+- Wickets.
+- Over completion.
+- Delivery descriptions.
+- Automatic commentary updates.
+
+## 2.4 User Registration
+
+**Purpose:** Allows new users to create accounts.
+
+Features:
+- User registration.
+- Account creation.
+- Secure password hashing.
+- Fan role assignment.
+
+## 2.5 User Login
+
+**Purpose:** Authenticates registered users.
+
+Features:
+- Email-based login.
+- Password verification.
+- JWT authentication.
+- User session management.
+- Protected application functionality.
+
+## 2.6 Admin Dashboard and Match Management
+
+**Purpose:** Allows administrators to control match operations.
+
+Features:
+- Admin authentication.
+- Match status management.
+- Start or resume a match.
+- Pause a live match.
+- Finish a match.
+- Protected administrator operations.
+
+## 2.7 Cricket Predictions
+
+**Purpose:** Allows registered fans to predict the scoring outcome of an upcoming over.
+
+Features:
+- Prediction submission.
+- Over-based prediction buckets.
+- Prediction validation.
+- Automatic prediction scoring.
+- User prediction tracking.
+
+## 2.8 Leaderboard
+
+**Purpose:** Displays user performance based on prediction points.
+
+Features:
+- Total predictions.
+- Exact predictions.
+- Accumulated points.
+- User ranking.
+- Dynamic leaderboard updates.
+
+## 2.9 Multiple User Support
+
+**Purpose:** Allows multiple fans to access and interact with the application.
+
+Features:
+- Individual user accounts.
+- Role-based authorization.
+- Separate user predictions.
+- Shared live match updates.
+- Centralized leaderboard.
+
+---
+
+# ⚙️ 3. Backend Architecture
+
+The backend is developed using Python and FastAPI.
+
+### Backend Components
+
+| Component | Responsibility |
 |---|---|
-| GitHub Repository | [Krikbuzz-Realtime-Cricket-Hub](https://github.com/bommepallipadmalatha/Krikbuzz-Realtime-Cricket-Hub) |
-| Frontend Website (Local) | [http://localhost:5173/](http://localhost:5173/) |
-| Backend API (Local) | [http://127.0.0.1:8000/](http://127.0.0.1:8000/) |
-| Swagger API Documentation | [Open Swagger Docs](http://127.0.0.1:8000/docs) |
-| ReDoc API Documentation | [Open ReDoc](http://127.0.0.1:8000/redoc) |
-| API Health Check | [Check API Status](http://127.0.0.1:8000/api/health) |
+| `api/auth.py` | Registration and login |
+| `api/matches.py` | Match management |
+| `api/balls.py` | Ball and score information |
+| `api/predictions.py` | Prediction operations |
+| `core/security.py` | JWT and password security |
+| `core/dependencies.py` | Authentication and authorization |
+| `database/connection.py` | Database connection |
+| `database/init_db.py` | Database table initialization |
+| `services/simulator.py` | Cricket delivery simulation |
+| `websockets/manager.py` | WebSocket connection management |
+| `websockets/routes.py` | WebSocket communication |
+| `main.py` | FastAPI application entry point |
 
-> **Note:** Localhost links work only when the application is running on your computer. Public deployment links will be added after deployment.
+### Backend Functionality
 
-## ✨ Features
+- REST API development.
+- Database operations.
+- User authentication.
+- Role-based access control.
+- Live match simulation.
+- Prediction processing.
+- Leaderboard calculations.
+- WebSocket broadcasting.
 
-- Real-time cricket match score updates.
-- Ball-by-ball live commentary.
-- WebSocket-based live communication.
-- User registration and login.
-- Secure password hashing and JWT authentication.
-- Admin match management.
-- Live match pause and resume controls.
-- Cricket over predictions.
-- Prediction scoring system.
-- Dynamic leaderboard.
-- Multiple users and fan accounts.
-- PostgreSQL and SQLite database support.
-- REST API with interactive Swagger documentation.
+---
 
-## 🛠️ Technology Stack
+# 🔌 4. API Documentation
+
+The backend exposes REST API endpoints through FastAPI.
+
+### API Documentation Websites
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
+
+### Main API Modules
+
+| API Module | Description |
+|---|---|
+| Authentication | User signup and login |
+| Matches | Retrieve and manage matches |
+| Balls | Retrieve ball and scoring information |
+| Predictions | Submit and retrieve predictions |
+| Health | Check backend availability |
+
+The exact endpoint methods and parameters can be explored through Swagger documentation.
+
+---
+
+# 🔄 5. Real-Time Communication
+
+Krikbuzz uses WebSocket communication to deliver match updates without requiring users to refresh the page.
+
+### Workflow
+
+1. The backend cricket simulator generates a delivery.
+2. The delivery is stored in the database.
+3. The match score is updated.
+4. Prediction scoring is processed.
+5. The WebSocket manager broadcasts the update.
+6. Connected frontend clients receive the update.
+7. The dashboard refreshes the displayed match information.
+
+This architecture supports multiple connected users viewing the same live match.
+
+---
+
+# 🧠 6. Prediction and Scoring System
+
+The prediction system allows fans to predict the total runs scored in an over.
+
+Prediction buckets:
+
+- `0-5`
+- `6-10`
+- `11+`
+
+Scoring system:
+
+| Prediction Result | Points |
+|---|---:|
+| Exact prediction | 10 |
+| Adjacent prediction | 5 |
+| Incorrect prediction | 0 |
+
+The leaderboard uses accumulated prediction points to display user performance.
+
+---
+
+# 🗄️ 7. Database Architecture
+
+Krikbuzz uses SQLAlchemy for database operations.
+
+### Database Models
+
+| Model | Purpose |
+|---|---|
+| User | Stores user account information |
+| Match | Stores match information and status |
+| Ball | Stores ball-by-ball match records |
+| Prediction | Stores fan predictions and scores |
+| ChatMessage | Stores chat message records |
+
+### Supported Databases
+
+- SQLite for local development.
+- PostgreSQL for production configuration.
+
+---
+
+# 🛠️ 8. Technology Stack
 
 ### Frontend
 - React.js
@@ -41,25 +271,32 @@ A real-time, interactive cricket match centre built with React and FastAPI. Krik
 - Vite
 
 ### Backend
-- Python
+- Python 3.12
 - FastAPI
-- SQLAlchemy
 - Uvicorn
+- SQLAlchemy
 - WebSockets
+
+### Authentication and Security
+- JWT
 - PyJWT
 - Argon2 password hashing
+- Role-based access control
 
 ### Database
-- SQLite (local development)
-- PostgreSQL (production configuration)
+- SQLite
+- PostgreSQL
 
-### Development Tools
+### Development and Version Control
 - Visual Studio Code
-- Git and GitHub
+- Git
+- GitHub
 - PowerShell
-- Postman / Swagger UI
+- npm
 
-## 📁 Project Structure
+---
+
+# 📁 9. Project Structure
 
 ```text
 Krikbuzz-Realtime-Cricket-Hub/
@@ -67,12 +304,28 @@ Krikbuzz-Realtime-Cricket-Hub/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
+│   │   │   ├── auth.py
+│   │   │   ├── matches.py
+│   │   │   ├── balls.py
+│   │   │   └── predictions.py
+│   │   │
 │   │   ├── core/
+│   │   │   ├── security.py
+│   │   │   └── dependencies.py
+│   │   │
 │   │   ├── database/
+│   │   │   ├── connection.py
+│   │   │   └── init_db.py
+│   │   │
 │   │   ├── models/
 │   │   ├── schemas/
 │   │   ├── services/
+│   │   │   └── simulator.py
+│   │   │
 │   │   ├── websockets/
+│   │   │   ├── manager.py
+│   │   │   └── routes.py
+│   │   │
 │   │   └── main.py
 │   │
 │   ├── requirements.txt
@@ -90,131 +343,145 @@ Krikbuzz-Realtime-Cricket-Hub/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+---
+
+# 🚀 10. Installation and Local Setup
 
 ### Prerequisites
 
-Install the following:
-
 - Python 3.12+
-- Node.js and npm
+- Node.js
+- npm
 - Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/bommepallipadmalatha/Krikbuzz-Realtime-Cricket-Hub.git
+
 cd Krikbuzz-Realtime-Cricket-Hub
 ```
 
-### 2. Set Up the Backend
-
-Open PowerShell:
+### Step 2: Install Backend Dependencies
 
 ```powershell
 cd backend
+
 python -m venv venv
+
 .\venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 ```
 
-### 3. Start the Backend Server
+### Step 3: Start Backend
 
 ```powershell
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Backend URL:
+Backend:
 
 http://127.0.0.1:8000/
 
-### 4. Start the Frontend
+### Step 4: Start Frontend
 
-Open another PowerShell terminal:
+Open a separate PowerShell terminal:
 
 ```powershell
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-Frontend URL:
+Frontend:
 
 http://localhost:5173/
 
-## 🔗 Application and API URLs
+---
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173/ |
-| Backend | http://127.0.0.1:8000/ |
-| Swagger UI | http://127.0.0.1:8000/docs |
-| ReDoc | http://127.0.0.1:8000/redoc |
-| Health API | http://127.0.0.1:8000/api/health |
-| WebSocket | ws://127.0.0.1:8000/ws?matchId=demo2&since=0 |
+# 🧪 11. Testing and Validation
 
-## 🧪 Testing
-
-The project has been tested for:
+The following functionality has been tested during development:
 
 - Backend Python compilation.
 - Frontend production build.
-- API health check.
-- User authentication.
-- Admin match controls.
-- Live match simulation.
+- Backend health endpoint.
+- User registration and login.
+- Admin authentication.
+- Match pause and resume.
+- Live cricket simulation.
 - WebSocket score updates.
 - Prediction submission.
-- Leaderboard score updates.
-- Multiple fan account interactions.
+- Prediction point calculation.
+- Leaderboard updates.
+- Multiple fan account interaction.
 
-Build the frontend:
+### Frontend Production Build
 
 ```powershell
 cd frontend
+
 npm.cmd run build
 ```
 
-Compile-check the backend:
+### Backend Compilation Check
 
 ```powershell
-cd ..
 .\backend\venv\Scripts\python.exe -m compileall .\backend\app
 ```
 
-## 🔐 Security
+---
 
-- Passwords are hashed using Argon2.
-- JWT authentication protects secured endpoints.
-- Admin-only operations use role-based authorization.
-- Environment variables are used for production configuration.
-- Sensitive environment files and local databases are excluded from Git.
+# 🔐 12. Security
 
-Never commit passwords, JWT secrets, database credentials, or `.env` files.
+- Passwords are stored using secure hashing.
+- JWT tokens are used for authentication.
+- Admin endpoints use role-based authorization.
+- Production secrets are configured through environment variables.
+- Local database files and sensitive environment files are excluded from Git.
 
-## 🚀 Deployment
-
-Deployment is planned.
-
-The production architecture is intended to include:
-
-- React frontend hosting.
-- FastAPI backend hosting.
-- PostgreSQL cloud database.
-- Production environment variables.
-- Secure HTTPS and WebSocket connections.
-
-Public deployment URLs will be added here after deployment is completed and verified.
-
-## 👩‍💻 Developer
-
-**Bommepalli Sri Harika Padma Latha**
-
-- GitHub: [bommepallipadmalatha](https://github.com/bommepallipadmalatha)
-- LinkedIn: [LinkedIn Profile](https://linkedin.com/in/bommepalli-sri-harika-padmalatha)
+Never publish passwords, JWT secrets, database credentials or private environment files.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+# ☁️ 13. Deployment
+
+Public deployment is planned.
+
+Intended production architecture:
+
+| Component | Planned Hosting |
+|---|---|
+| React Frontend | Static web hosting |
+| FastAPI Backend | Cloud application hosting |
+| PostgreSQL | Managed cloud database |
+| WebSocket | Secure WebSocket connection |
+| API Documentation | Public Swagger and ReDoc URLs |
+
+Public deployment links will be added after deployment and testing.
+
+---
+
+# 👩‍💻 14. Developer
+
+**Bommepalli Sri Harika Padma Latha**
+
+- GitHub: https://github.com/bommepallipadmalatha
+- LinkedIn: https://linkedin.com/in/bommepalli-sri-harika-padmalatha
+
+---
+
+# 🎯 15. Project Objective
+
+The objective of Krikbuzz is to develop an interactive real-time cricket platform that combines live match simulation, WebSocket communication, secure user authentication, prediction-based engagement and leaderboard functionality.
+
+The project demonstrates practical implementation of full-stack development, REST APIs, database integration, real-time communication and application security.
+
+---
+
+⭐ If you find this project interesting, please consider starring the repository!
 
 **Krikbuzz – Bringing Cricket Closer to Every Fan.**
