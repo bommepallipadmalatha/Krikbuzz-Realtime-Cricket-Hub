@@ -1,8 +1,11 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8000";
+const API = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(
+  /\/$/,
+  "",
+);
+const WS = API.replace(/^http/, "ws");
 const MATCH_ID = "demo2";
 
 function App() {
@@ -20,7 +23,7 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   const [token, setToken] = useState(
-    () => localStorage.getItem("krikbuzz_token") || ""
+    () => localStorage.getItem("krikbuzz_token") || "",
   );
 
   const [user, setUser] = useState(() => {
@@ -62,9 +65,7 @@ function App() {
     const data = await response.json();
     const matches = Array.isArray(data) ? data : data.matches || [];
 
-    const latestMatch = matches.find(
-      (item) => String(item.id) === MATCH_ID
-    );
+    const latestMatch = matches.find((item) => String(item.id) === MATCH_ID);
 
     if (!latestMatch) {
       throw new Error("Demo match not found");
@@ -98,7 +99,7 @@ function App() {
         updateScoreFromMatch(latestMatch);
 
         const ballsResponse = await fetch(
-          `${API}/api/matches/${MATCH_ID}/balls?since=0`
+          `${API}/api/matches/${MATCH_ID}/balls?since=0`,
         );
 
         if (!ballsResponse.ok) {
@@ -110,13 +111,13 @@ function App() {
 
         latestSeq = balls.reduce(
           (latest, ball) => Math.max(latest, ball.seq),
-          0
+          0,
         );
 
         if (balls.length > 0) {
           setCommentary(
             balls[balls.length - 1].commentary ||
-              "Waiting for the next delivery..."
+              "Waiting for the next delivery...",
           );
         }
 
@@ -135,9 +136,7 @@ function App() {
     function openWebSocket() {
       if (cancelled) return;
 
-      socket = new WebSocket(
-        `ws://127.0.0.1:8000/ws?matchId=${MATCH_ID}&since=${latestSeq}`
-      );
+      socket = new WebSocket(`${WS}/ws?matchId=${MATCH_ID}&since=${latestSeq}`);
 
       socket.onopen = () => {
         setConnection("Connected");
@@ -153,8 +152,7 @@ function App() {
         setScore((previous) => ({
           runs: previous.runs + ball.total_runs,
           wickets: previous.wickets + (ball.wicket ? 1 : 0),
-          legalBalls:
-            previous.legalBalls + (ball.legal_delivery ? 1 : 0),
+          legalBalls: previous.legalBalls + (ball.legal_delivery ? 1 : 0),
         }));
 
         setMatch((previous) => {
@@ -162,19 +160,14 @@ function App() {
 
           return {
             ...previous,
-            total_runs:
-              (previous.total_runs || 0) + ball.total_runs,
-            wickets:
-              (previous.wickets || 0) + (ball.wicket ? 1 : 0),
+            total_runs: (previous.total_runs || 0) + ball.total_runs,
+            wickets: (previous.wickets || 0) + (ball.wicket ? 1 : 0),
             legal_balls:
-              (previous.legal_balls || 0) +
-              (ball.legal_delivery ? 1 : 0),
+              (previous.legal_balls || 0) + (ball.legal_delivery ? 1 : 0),
           };
         });
 
-        setCommentary(
-          ball.commentary || "A new delivery has arrived."
-        );
+        setCommentary(ball.commentary || "A new delivery has arrived.");
       };
 
       socket.onclose = () => {
@@ -275,7 +268,7 @@ function App() {
 
     if (newStatus === "finished") {
       const confirmed = window.confirm(
-        "Are you sure you want to finish this match? A finished match cannot be restarted."
+        "Are you sure you want to finish this match? A finished match cannot be restarted.",
       );
 
       if (!confirmed) return;
@@ -285,17 +278,14 @@ function App() {
     setAdminMessage("Updating match status...");
 
     try {
-      const response = await fetch(
-        `${API}/api/matches/${MATCH_ID}/status`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ status: newStatus }),
-        }
-      );
+      const response = await fetch(`${API}/api/matches/${MATCH_ID}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status: newStatus }),
+      });
 
       const data = await response.json();
 
@@ -309,7 +299,7 @@ function App() {
       updateScoreFromMatch(latestMatch);
 
       setAdminMessage(
-        `Match status successfully changed to ${newStatus.toUpperCase()}.`
+        `Match status successfully changed to ${newStatus.toUpperCase()}.`,
       );
     } catch (error) {
       setAdminMessage(error.message);
@@ -320,14 +310,14 @@ function App() {
 
   async function submitPrediction() {
     if (isAdmin) {
-      setPredictionMessage("Administrator accounts cannot submit fan predictions.");
+      setPredictionMessage(
+        "Administrator accounts cannot submit fan predictions.",
+      );
       return;
     }
 
     if (!token || !user) {
-      setPredictionMessage(
-        "Please log in before submitting a prediction."
-      );
+      setPredictionMessage("Please log in before submitting a prediction.");
       return;
     }
 
@@ -353,9 +343,7 @@ function App() {
       const latestLegalBalls = latestMatch.legal_balls || 0;
       const upcomingOver = Math.floor(latestLegalBalls / 6) + 1;
 
-      setPredictionMessage(
-        `Submitting prediction for over ${upcomingOver}...`
-      );
+      setPredictionMessage(`Submitting prediction for over ${upcomingOver}...`);
 
       const response = await fetch(
         `${API}/api/matches/${MATCH_ID}/predictions`,
@@ -370,7 +358,7 @@ function App() {
             over: upcomingOver,
             bucket: selectedBucket,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -380,7 +368,7 @@ function App() {
       }
 
       setPredictionMessage(
-        data.message || "Prediction submitted successfully!"
+        data.message || "Prediction submitted successfully!",
       );
 
       setSelectedBucket("");
@@ -395,7 +383,7 @@ function App() {
   async function loadLeaderboard() {
     try {
       const response = await fetch(
-        `${API}/api/matches/${MATCH_ID}/leaderboard`
+        `${API}/api/matches/${MATCH_ID}/leaderboard`,
       );
 
       if (!response.ok) {
@@ -420,9 +408,7 @@ function App() {
     return () => clearInterval(interval);
   }, []);
 
-  const overs = `${Math.floor(score.legalBalls / 6)}.${
-    score.legalBalls % 6
-  }`;
+  const overs = `${Math.floor(score.legalBalls / 6)}.${score.legalBalls % 6}`;
 
   const runRate =
     score.legalBalls > 0
@@ -462,9 +448,7 @@ function App() {
           {navigationTabs.map((tab) => (
             <button
               key={tab}
-              className={
-                activeTab === tab ? "nav-link active" : "nav-link"
-              }
+              className={activeTab === tab ? "nav-link active" : "nav-link"}
               onClick={() => goToSection(tab)}
             >
               {tab}
@@ -504,14 +488,11 @@ function App() {
             </h1>
 
             <p>
-              Experience cricket in real time with live scores,
-              AI commentary and fan predictions.
+              Experience cricket in real time with live scores, AI commentary
+              and fan predictions.
             </p>
 
-            <button
-              className="primary-btn"
-              onClick={() => goToSection("Live")}
-            >
+            <button className="primary-btn" onClick={() => goToSection("Live")}>
               Explore Live Match
             </button>
           </div>
@@ -545,9 +526,7 @@ function App() {
             </div>
 
             <div className="score">
-              <h2>
-                {loading ? "--" : `${score.runs}/${score.wickets}`}
-              </h2>
+              <h2>{loading ? "--" : `${score.runs}/${score.wickets}`}</h2>
 
               <p>{overs} Overs</p>
               <span>VS</span>
@@ -602,19 +581,15 @@ function App() {
               </div>
 
               <p>
-                Use these controls to manage the demo match.
-                Pausing stops new simulated deliveries. Resuming
-                continues the match.
+                Use these controls to manage the demo match. Pausing stops new
+                simulated deliveries. Resuming continues the match.
               </p>
 
               <div className="admin-actions">
                 <button
                   className="admin-btn pause-btn"
                   onClick={() => updateMatchStatus("paused")}
-                  disabled={
-                    updatingStatus ||
-                    matchStatus !== "live"
-                  }
+                  disabled={updatingStatus || matchStatus !== "live"}
                 >
                   {updatingStatus ? "Updating..." : "Pause Match"}
                 </button>
@@ -622,10 +597,7 @@ function App() {
                 <button
                   className="admin-btn resume-btn"
                   onClick={() => updateMatchStatus("live")}
-                  disabled={
-                    updatingStatus ||
-                    matchStatus !== "paused"
-                  }
+                  disabled={updatingStatus || matchStatus !== "paused"}
                 >
                   {updatingStatus ? "Updating..." : "Resume Match"}
                 </button>
@@ -643,9 +615,7 @@ function App() {
                 </button>
               </div>
 
-              {adminMessage && (
-                <p className="status-message">{adminMessage}</p>
-              )}
+              {adminMessage && <p className="status-message">{adminMessage}</p>}
             </section>
           </>
         )}
@@ -697,9 +667,7 @@ function App() {
                 Login
               </button>
 
-              {loginMessage && (
-                <p className="status-message">{loginMessage}</p>
-              )}
+              {loginMessage && <p className="status-message">{loginMessage}</p>}
             </form>
           )}
         </section>
@@ -735,10 +703,7 @@ function App() {
                         : "bucket-btn"
                     }
                     onClick={() => setSelectedBucket(bucket)}
-                    disabled={
-                      submitting ||
-                      matchStatus !== "live"
-                    }
+                    disabled={submitting || matchStatus !== "live"}
                   >
                     {bucket} runs
                   </button>
@@ -749,10 +714,7 @@ function App() {
                 className="primary-btn"
                 onClick={submitPrediction}
                 disabled={
-                  submitting ||
-                  loading ||
-                  !match ||
-                  matchStatus !== "live"
+                  submitting || loading || !match || matchStatus !== "live"
                 }
               >
                 {submitting ? "Submitting..." : "Submit Prediction"}

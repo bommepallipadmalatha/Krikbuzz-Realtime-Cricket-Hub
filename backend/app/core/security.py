@@ -1,4 +1,3 @@
-
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -10,10 +9,19 @@ from pwdlib import PasswordHash
 password_hasher = PasswordHash.recommended()
 
 # JWT configuration
-SECRET_KEY = os.getenv(
-    "JWT_SECRET_KEY",
-    "local-development-secret-change-before-deployment"
-)
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
+
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+if ENVIRONMENT == "production":
+    if not SECRET_KEY or len(SECRET_KEY) < 32:
+        raise RuntimeError(
+            "A secure JWT_SECRET_KEY of at least 32 characters "
+            "must be configured in production."
+        )
+else:
+    SECRET_KEY = SECRET_KEY or "local-development-secret-change-before-deployment"
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 

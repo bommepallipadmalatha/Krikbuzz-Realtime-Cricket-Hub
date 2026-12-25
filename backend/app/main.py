@@ -1,5 +1,5 @@
-
-import asyncio
+﻿import asyncio
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -11,10 +11,13 @@ from app.api.balls import router as balls_router
 from app.api.predictions import router as predictions_router
 from app.websockets.routes import router as websocket_router
 from app.services.simulator import run_demo_simulator
+from app.database.init_db import create_tables
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    create_tables()
+
     simulator_task = asyncio.create_task(run_demo_simulator())
 
     yield
@@ -34,11 +37,12 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+cors_origins = os.getenv("CORS_ORIGINS", "*").split(",")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[origin.strip() for origin in cors_origins],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

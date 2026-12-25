@@ -7,6 +7,14 @@ DATABASE_URL = os.getenv(
     "sqlite:///./krikbuzz.db"
 )
 
+# Support PostgreSQL URLs provided by hosting platforms.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://",
+        "postgresql://",
+        1
+    )
+
 connect_args = {}
 
 if DATABASE_URL.startswith("sqlite"):
@@ -14,7 +22,8 @@ if DATABASE_URL.startswith("sqlite"):
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args=connect_args
+    connect_args=connect_args,
+    pool_pre_ping=True
 )
 
 SessionLocal = sessionmaker(
