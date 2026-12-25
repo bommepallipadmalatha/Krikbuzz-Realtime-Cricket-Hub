@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8000";
+const API = (import.meta.env.VITE_API_URL || "https://krikbuzz-backend-h677.onrender.com").replace(/\/$/, "");
+const WS = API.replace(/^http/, "ws");
 const MATCH_ID = "demo2";
 
 function App() {
@@ -136,7 +137,7 @@ function App() {
       if (cancelled) return;
 
       socket = new WebSocket(
-        `ws://127.0.0.1:8000/ws?matchId=${MATCH_ID}&since=${latestSeq}`
+        `${WS}/ws?matchId=${MATCH_ID}&since=${latestSeq}`
       );
 
       socket.onopen = () => {
